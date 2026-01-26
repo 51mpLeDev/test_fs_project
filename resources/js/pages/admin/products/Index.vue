@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { Head, router } from '@inertiajs/vue3';
-import { onMounted, ref } from 'vue';
+import axios from 'axios';
+import { onMounted } from 'vue';
 import { useAuth } from '@/composables/useAuth';
+import { useProducts } from '@/composables/useProducts';
 import AppLayout from '@/layouts/AppLayout.vue';
-import axios from '@/lib/axios';
 import type { BreadcrumbItem } from '@/types';
 
 const { isAuthenticated } = useAuth();
+
+const { products, meta, links, loading, fetchProducts } = useProducts();
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
@@ -15,58 +18,23 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
 ];
 
-interface Product {
-    id: number;
-    name: string;
-    price: number;
-    category: { id: number; name: string };
-}
-
-interface PaginationMeta {
-    current_page: number;
-    last_page: number;
-    per_page: number;
-    total: number;
-}
-
-interface PaginationLinks {
-    prev: string | null;
-    next: string | null;
-}
-
-const meta = ref<PaginationMeta | null>(null);
-const links = ref<PaginationLinks | null>(null);
-const products = ref<Product[]>([]);
-const loading = ref(true);
-
-const load = async (page = 1) => {
-    loading.value = true;
-
-    const res = await axios.get('/products', {
-        params: { page },
-    });
-
-    products.value = res.data.data;
-    meta.value = res.data.meta;
-    links.value = res.data.links;
-
-    loading.value = false;
+const load = (page = 1) => {
+    fetchProducts({ page });
 };
 
 const remove = async (id: number) => {
     if (!confirm('Удалить товар?')) return;
     await axios.delete(`/products/${id}`);
-    load();
+    load(meta.value?.current_page ?? 1);
 };
 
-onMounted(async () => {
+onMounted(() => {
     if (!isAuthenticated()) {
         router.visit('/login');
         return;
     }
 
-    await load();
-    loading.value = false;
+    load();
 });
 </script>
 
