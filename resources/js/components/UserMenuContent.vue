@@ -1,54 +1,43 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3';
+import { LogOut, LogInIcon } from 'lucide-vue-next';
 import {
-    DropdownMenuGroup,
     DropdownMenuItem,
     DropdownMenuLabel,
     DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
 import UserInfo from '@/components/UserInfo.vue';
-import { logout } from '@/routes';
-import { edit } from '@/routes/profile';
-import type { User } from '@/types';
-import { Link, router } from '@inertiajs/vue3';
-import { LogOut, Settings } from 'lucide-vue-next';
+import { useAuth } from '@/composables/useAuth';
 
-type Props = {
-    user: User;
-};
+const { logout, isAuthenticated } = useAuth();
 
-const handleLogout = () => {
-    router.flushAll();
-};
-
-defineProps<Props>();
 </script>
 
 <template>
     <DropdownMenuLabel class="p-0 font-normal">
         <div class="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-            <UserInfo :user="user" :show-email="true" />
+            <UserInfo :show-email="true" />
         </div>
     </DropdownMenuLabel>
     <DropdownMenuSeparator />
-    <DropdownMenuGroup>
-        <DropdownMenuItem :as-child="true">
-            <Link class="block w-full cursor-pointer" :href="edit()" prefetch>
-                <Settings class="mr-2 h-4 w-4" />
-                Settings
-            </Link>
-        </DropdownMenuItem>
-    </DropdownMenuGroup>
-    <DropdownMenuSeparator />
     <DropdownMenuItem :as-child="true">
-        <Link
+        <button
+            v-if="isAuthenticated()"
             class="block w-full cursor-pointer"
-            :href="logout()"
-            @click="handleLogout"
+            @click="logout"
             as="button"
             data-test="logout-button"
         >
             <LogOut class="mr-2 h-4 w-4" />
-            Log out
-        </Link>
+            Выйти
+        </button>
+        <button
+            v-else
+            class="block w-full cursor-pointer"
+            @click="router.visit('/admin/products')"
+        >
+            <LogInIcon class="mr-2 h-4 w-4" />
+            Войти
+        </button>
     </DropdownMenuItem>
 </template>
