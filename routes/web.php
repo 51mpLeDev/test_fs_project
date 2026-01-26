@@ -5,13 +5,13 @@ use Inertia\Inertia;
 use Laravel\Fortify\Features;
 
 Route::get('/', function () {
-    return Inertia::render('Welcome', [
+    return Inertia::render('Home', [
         'canRegister' => Features::enabled(Features::registration()),
     ]);
 })->name('home');
 
-Route::get('dashboard', function () {
-    return Inertia::render('Dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/product/{id}',
+    fn($id) => Inertia::render('ProductShow', ['id' => (int)$id]));
 
-require __DIR__.'/settings.php';
+
+require __DIR__ . '/settings.php';
