@@ -22,6 +22,8 @@ class ProductController extends Controller
             $query->where('category_id', $request->category_id);
         }
 
+        $query->orderBy('updated_at', 'desc');
+
         return ProductResource::collection(
             $query->paginate(10)
         );
