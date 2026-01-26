@@ -17,6 +17,7 @@ export function useAuth() {
         try {
             const { data } = await axios.get('/user');
             user.value = data;
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         } catch (e: any) {
             logout();
         }
