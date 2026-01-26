@@ -21,7 +21,7 @@ class ProductFactory extends Factory
             'name' => $this->faker->words(3, true),
             'description' => $this->faker->sentence(12),
             'price' => $this->faker->numberBetween(1000, 50000),
-            'category_id' => Category::query()->inRandomOrder()->value('id'),
+            'category_id' => Category::factory(),
         ];
     }
 }

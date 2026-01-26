@@ -16,7 +16,7 @@ import { type NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
     {
-        title: 'Товары',
+        title: 'Управление товарами',
         href: '/admin/products',
         icon: Folder,
     },
