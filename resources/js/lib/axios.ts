@@ -16,10 +16,13 @@ if (token) {
 instance.interceptors.response.use(
     r => r,
     error => {
-        if (error.response?.status === 401) {
-            localStorage.removeItem('token')
-            delete instance.defaults.headers.common.Authorization
-            router.visit('/login')
+        const status = error.response?.status;
+        const url = error.config?.url;
+
+        if (status === 401 && url !== '/login') {
+            localStorage.removeItem('token');
+            delete instance.defaults.headers.common.Authorization;
+            router.visit('/login');
         }
         return Promise.reject(error)
     }

@@ -7,10 +7,9 @@ const token = ref<string | null>(localStorage.getItem('token'))
 export function useAuth() {
     const login = async (email: string, password: string) => {
         const { data } = await axios.post('/login', { email, password })
-
-        token.value = data.token
-        localStorage.setItem('token', data.token)
-        axios.defaults.headers.common.Authorization = `Bearer ${data.token}`
+        token.value = data.data.token;
+        localStorage.setItem('token', data.data.token);
+        axios.defaults.headers.common.Authorization = `Bearer ${data.data.token}`
     }
 
     const logout = () => {

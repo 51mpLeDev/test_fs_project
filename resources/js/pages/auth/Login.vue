@@ -10,7 +10,6 @@ import { Spinner } from '@/components/ui/spinner';
 import { useAuth } from '@/composables/useAuth';
 import AuthBase from '@/layouts/AuthLayout.vue';
 
-
 const { isAuthenticated } = useAuth();
 
 onMounted(() => {
@@ -47,7 +46,7 @@ const submit = async () => {
 
     try {
         await login(form.value.email, form.value.password);
-        router.visit('/');
+        router.visit('/admin/products');
     } catch (e: any) {
         if (e.response?.status === 422) {
             errors.value = e.response.data.errors ?? {};
@@ -108,7 +107,6 @@ const submit = async () => {
                     <InputError :message="errors.password" />
                 </div>
 
-
                 <InputError v-if="errors.general" :message="errors.general" />
 
                 <Button
@@ -120,7 +118,6 @@ const submit = async () => {
                     Войти
                 </Button>
             </div>
-
         </form>
     </AuthBase>
 </template>
